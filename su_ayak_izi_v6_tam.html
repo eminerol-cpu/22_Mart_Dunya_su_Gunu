@@ -1,0 +1,480 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --blue:#378ADD;--blue-l:#E6F1FB;--blue-m:#B5D4F4;
+    --teal:#1D9E75;--teal-l:#E1F5EE;--teal-m:#9FE1CB;
+    --amber:#BA7517;--amber-l:#FAEEDA;
+    --coral:#D85A30;--coral-l:#FAECE7;
+    --green:#639922;--green-l:#EAF3DE;
+    --red:#E24B4A;--red-l:#FCEBEB;
+  }
+  .app{font-family:'Nunito',sans-serif;max-width:480px;margin:0 auto;padding:1rem;}
+  h1{font-size:21px;font-weight:800;color:var(--color-text-primary);text-align:center;margin-bottom:4px;}
+  .sub{font-size:13px;color:var(--color-text-secondary);text-align:center;margin-bottom:18px;}
+  .card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:12px;}
+  .prog-wrap{margin-bottom:18px;}
+  .prog-bar{background:var(--color-background-secondary);border-radius:99px;height:7px;margin-bottom:5px;}
+  .prog-fill{height:7px;border-radius:99px;background:var(--blue);transition:width .4s;}
+  .prog-lbl{font-size:11px;color:var(--color-text-secondary);text-align:right;}
+  .sec-hdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+  .sec-ico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+  .sec-ttl{font-size:15px;font-weight:700;color:var(--color-text-primary);}
+  .sec-dsc{font-size:11px;color:var(--color-text-secondary);}
+  .q-wrap{margin-bottom:13px;}
+  .q-lbl{font-size:13px;font-weight:600;color:var(--color-text-primary);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;}
+  .q-val{font-size:12px;color:var(--blue);font-weight:700;background:var(--blue-l);padding:2px 8px;border-radius:99px;}
+  input[type=range]{width:100%;margin:3px 0;}
+  .hint{font-size:11px;color:var(--color-text-secondary);margin-top:2px;font-style:italic;}
+  .btn-row{display:flex;gap:8px;margin-top:18px;}
+  .btn{flex:1;padding:11px;border-radius:var(--border-radius-md);font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:0.5px solid var(--color-border-secondary);transition:all .15s;}
+  .btn-p{background:var(--blue);color:white;border-color:var(--blue);}
+  .btn-p:hover{opacity:.9;transform:translateY(-1px);}
+  .btn-s{background:var(--color-background-secondary);color:var(--color-text-primary);}
+  .btn-s:hover{background:var(--color-background-tertiary);}
+  .btn-g{background:var(--teal);color:white;border-color:var(--teal);}
+  .btn-g:hover{opacity:.9;}
+  .screen{display:none;}
+  .screen.active{display:block;}
+  .divider{display:flex;align-items:center;gap:10px;margin:14px 0;}
+  .div-line{flex:1;height:.5px;background:var(--color-border-tertiary);}
+  .div-txt{font-size:12px;color:var(--color-text-secondary);}
+  .vc{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;cursor:pointer;transition:border-color .2s,transform .15s;margin-bottom:12px;}
+  .vc:hover{border-color:var(--blue);transform:translateY(-2px);}
+  .vp{width:100%;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+  .yt-b{display:flex;align-items:center;gap:6px;background:#FF0000;border-radius:6px;padding:5px 12px;}
+  .yt-t{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:13px solid white;margin-left:2px;}
+  .yt-l{font-size:13px;font-weight:800;color:white;}
+  .vm{display:flex;align-items:center;gap:8px;padding:9px 14px;}
+  .vd{width:8px;height:8px;border-radius:50%;background:#FF0000;flex-shrink:0;}
+  .vmt{font-size:12px;color:var(--color-text-secondary);flex:1;}
+  .va{font-size:12px;color:var(--blue);font-weight:700;}
+  /* result */
+  .res-num{font-size:50px;font-weight:800;line-height:1;margin-bottom:4px;}
+  .res-unit{font-size:13px;color:var(--color-text-secondary);margin-bottom:14px;}
+  .res-badge{display:inline-block;padding:6px 16px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:18px;}
+  .cmp-row{display:flex;gap:8px;margin-bottom:14px;}
+  .cmp-box{flex:1;border-radius:var(--border-radius-md);padding:10px;text-align:center;border:.5px solid var(--color-border-tertiary);}
+  .cmp-n{font-size:20px;font-weight:800;}
+  .cmp-l{font-size:11px;color:var(--color-text-secondary);margin-top:2px;}
+  .brkd{border-top:.5px solid var(--color-border-tertiary);padding-top:14px;margin-top:4px;}
+  .brkd-ttl{font-size:11px;font-weight:700;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+  .brkd-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+  .brkd-lbl{font-size:13px;color:var(--color-text-primary);flex:1;}
+  .brkd-bw{flex:2;background:var(--color-background-secondary);border-radius:99px;height:7px;overflow:hidden;}
+  .brkd-b{height:7px;border-radius:99px;transition:width .6s;}
+  .brkd-v{font-size:12px;font-weight:700;min-width:56px;text-align:right;color:var(--color-text-secondary);}
+  .tip-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;background:var(--teal-l);border-radius:var(--border-radius-md);padding:9px 11px;}
+  .tip-ico{font-size:15px;flex-shrink:0;}
+  .tip-txt{font-size:12px;color:#085041;line-height:1.5;}
+  /* ürün kartları */
+  .prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:4px;}
+  .prod-card{border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 12px;text-align:center;cursor:pointer;transition:border-color .2s,transform .15s;}
+  .prod-card:hover,.prod-card.active{border-color:var(--blue);transform:translateY(-2px);}
+  .prod-ico{font-size:28px;margin-bottom:6px;}
+  .prod-name{font-size:12px;font-weight:700;color:var(--color-text-primary);margin-bottom:2px;}
+  .prod-lt{font-size:18px;font-weight:800;color:var(--blue);}
+  .prod-unit{font-size:11px;color:var(--color-text-secondary);}
+  .prod-detail{background:var(--blue-l);border-radius:var(--border-radius-md);padding:12px 14px;margin-top:10px;display:none;}
+  .prod-detail.show{display:block;}
+  .prod-detail p{font-size:13px;color:#0C447C;line-height:1.6;}
+  /* su stresi */
+  .risk-badge{display:inline-block;padding:5px 14px;border-radius:99px;font-size:12px;font-weight:700;margin-bottom:10px;}
+  .stat-row{display:flex;gap:8px;margin:12px 0;}
+  .stat-box{flex:1;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center;}
+  .stat-n{font-size:22px;font-weight:800;color:var(--color-text-primary);}
+  .stat-l{font-size:11px;color:var(--color-text-secondary);margin-top:2px;line-height:1.4;}
+  .warn-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px;background:var(--coral-l);border-radius:var(--border-radius-md);padding:10px 12px;}
+  .warn-ico{font-size:16px;flex-shrink:0;}
+  .warn-txt{font-size:12px;color:#4A1B0C;line-height:1.5;}
+  /* tasarruf */
+  .strat-tabs{display:flex;gap:6px;margin-bottom:14px;}
+  .strat-tab{flex:1;padding:8px 4px;border-radius:var(--border-radius-md);font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;border:.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .15s;text-align:center;}
+  .strat-tab.active{background:var(--blue);color:white;border-color:var(--blue);}
+  .strat-content{display:none;}
+  .strat-content.show{display:block;}
+  .strat-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;}
+  .strat-ico{font-size:15px;flex-shrink:0;}
+  .strat-txt{font-size:12px;color:var(--color-text-primary);line-height:1.5;}
+  /* quiz */
+  .quiz-prog{font-size:12px;color:var(--color-text-secondary);text-align:center;margin-bottom:14px;}
+  .quiz-q{font-size:15px;font-weight:700;color:var(--color-text-primary);line-height:1.5;margin-bottom:16px;text-align:center;}
+  .quiz-opts{display:flex;flex-direction:column;gap:8px;}
+  .quiz-opt{padding:12px 14px;border:.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-primary);text-align:left;transition:all .15s;}
+  .quiz-opt:hover:not(:disabled){background:var(--blue-l);border-color:var(--blue);}
+  .quiz-opt.correct{background:var(--teal-l);border-color:var(--teal);color:#085041;}
+  .quiz-opt.wrong{background:var(--red-l);border-color:var(--red);color:#501313;}
+  .quiz-exp{font-size:12px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;margin-top:10px;line-height:1.6;display:none;}
+  .quiz-exp.show{display:block;}
+  .quiz-score{text-align:center;padding:1.5rem 0;}
+  .score-n{font-size:52px;font-weight:800;color:var(--blue);line-height:1;}
+  .score-lbl{font-size:14px;color:var(--color-text-secondary);margin-top:4px;}
+  .score-msg{font-size:14px;font-weight:700;margin-top:12px;color:var(--color-text-primary);}
+  /* bottom nav */
+  .bnav{display:flex;border-top:.5px solid var(--color-border-tertiary);margin-top:16px;padding-top:10px;gap:4px;}
+  .bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border:none;background:transparent;cursor:pointer;font-family:'Nunito',sans-serif;border-radius:var(--border-radius-md);transition:background .15s;}
+  .bnav-btn:hover{background:var(--color-background-secondary);}
+  .bnav-btn.active-nav .bnav-ico{color:var(--blue);}
+  .bnav-btn.active-nav .bnav-lbl{color:var(--blue);font-weight:700;}
+  .bnav-ico{font-size:18px;color:var(--color-text-secondary);}
+  .bnav-lbl{font-size:10px;color:var(--color-text-secondary);}
+</style>
+
+<div class="app">
+
+<!-- INTRO -->
+<div id="s-intro" class="screen active">
+  <h1>Su Ayak İzi Hesaplayıcı</h1>
+  <p class="sub">Günlük su kullanımını keşfet</p>
+  <div class="card" style="padding:1.5rem;text-align:center;">
+    <div style="font-size:48px;margin-bottom:12px;">💧</div>
+    <p style="font-size:14px;color:var(--color-text-secondary);line-height:1.8;margin-bottom:20px;">Her gün ne kadar su kullandığını biliyor musun? Ev, yemek ve alışverişte bıraktığın su izini hesapla!</p>
+    <div class="divider"><div class="div-line"></div><div class="div-txt">önce izle</div><div class="div-line"></div></div>
+    <div class="vc" onclick="openLink('https://www.youtube.com/watch?v=QSaHjzzIgWs')">
+      <div class="vp" style="background:linear-gradient(135deg,#0a3d5e,#1D9E75);">
+        <div class="yt-b"><div class="yt-t"></div><span class="yt-l">YouTube</span></div>
+        <div style="font-size:13px;font-weight:700;color:white;padding:0 16px;text-align:center;">Su Verimliliği Seferberliği</div>
+      </div>
+      <div class="vm"><div class="vd"></div><span class="vmt">youtube.com/watch?v=QSaHjzzIgWs</span><span class="va">İzle →</span></div>
+    </div>
+    <div class="divider"><div class="div-line"></div><div class="div-txt">sonra hesapla</div><div class="div-line"></div></div>
+    <button class="btn btn-p" onclick="goTo('s-ev')" style="width:100%;font-size:15px;padding:13px;">Hesaplamaya Başla →</button>
+  </div>
+</div>
+
+<!-- EV -->
+<div id="s-ev" class="screen">
+  <h1>Su Ayak İzi Hesaplayıcı</h1><p class="sub">Adım adım ilerleyerek hesapla</p>
+  <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:15%"></div></div><div class="prog-lbl">Adım 1 / 3</div></div>
+  <div class="card">
+    <div class="sec-hdr"><div class="sec-ico" style="background:#E6F1FB;">🏠</div><div><div class="sec-ttl">Ev Kullanımı</div><div class="sec-dsc">Banyo, tuvalet, mutfak</div></div></div>
+    <div class="q-wrap"><div class="q-lbl">Günlük duş süresi <span class="q-val" id="v-dus">7 dk</span></div><input type="range" min="1" max="30" value="7" step="1" oninput="upd('dus',this.value,'dk')"><div class="hint">~9 lt/dakika</div></div>
+    <div class="q-wrap"><div class="q-lbl">Günlük tuvalet kullanımı <span class="q-val" id="v-tuvalet">5 kez</span></div><input type="range" min="1" max="15" value="5" step="1" oninput="upd('tuvalet',this.value,'kez')"><div class="hint">Her sifon: 6–9 litre</div></div>
+    <div class="q-wrap"><div class="q-lbl">Haftalık çamaşır makinesi <span class="q-val" id="v-camasir">2 kez</span></div><input type="range" min="0" max="14" value="2" step="1" oninput="upd('camasir',this.value,'kez')"><div class="hint">~50 litre/yıkama</div></div>
+    <div class="q-wrap"><div class="q-lbl">Haftalık bulaşık makinesi <span class="q-val" id="v-bulasik">3 kez</span></div><input type="range" min="0" max="14" value="3" step="1" oninput="upd('bulasik',this.value,'kez')"><div class="hint">~12 litre/yıkama</div></div>
+  </div>
+  <div class="btn-row"><button class="btn btn-s" onclick="goTo('s-intro')">← Geri</button><button class="btn btn-p" onclick="goTo('s-food')">Devam →</button></div>
+</div>
+
+<!-- BESLENME -->
+<div id="s-food" class="screen">
+  <h1>Su Ayak İzi Hesaplayıcı</h1><p class="sub">Adım adım ilerleyerek hesapla</p>
+  <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:45%"></div></div><div class="prog-lbl">Adım 2 / 3</div></div>
+  <div class="card">
+    <div class="sec-hdr"><div class="sec-ico" style="background:#EAF3DE;">🥗</div><div><div class="sec-ttl">Beslenme Alışkanlıkları</div><div class="sec-dsc">Yediğin gıdaların su ayak izi</div></div></div>
+    <div class="q-wrap"><div class="q-lbl">Haftada et (porsiyon) <span class="q-val" id="v-et">3 kez</span></div><input type="range" min="0" max="21" value="3" step="1" oninput="upd('et',this.value,'kez')"><div class="hint">1 hamburger: ~2.400 lt</div></div>
+    <div class="q-wrap"><div class="q-lbl">Haftada kahve <span class="q-val" id="v-kahve">5 fincan</span></div><input type="range" min="0" max="35" value="5" step="1" oninput="upd('kahve',this.value,'fincan')"><div class="hint">1 fincan: ~140 lt</div></div>
+    <div class="q-wrap"><div class="q-lbl">Haftada çikolata <span class="q-val" id="v-cikolata">1 bar</span></div><input type="range" min="0" max="14" value="1" step="1" oninput="upd('cikolata',this.value,'bar')"><div class="hint">100 gr: ~150 lt</div></div>
+  </div>
+  <div class="btn-row"><button class="btn btn-s" onclick="goTo('s-ev')">← Geri</button><button class="btn btn-p" onclick="goTo('s-shop')">Devam →</button></div>
+</div>
+
+<!-- ALIŞVERİŞ -->
+<div id="s-shop" class="screen">
+  <h1>Su Ayak İzi Hesaplayıcı</h1><p class="sub">Adım adım ilerleyerek hesapla</p>
+  <div class="prog-wrap"><div class="prog-bar"><div class="prog-fill" style="width:78%"></div></div><div class="prog-lbl">Adım 3 / 3</div></div>
+  <div class="card">
+    <div class="sec-hdr"><div class="sec-ico" style="background:#FAEEDA;">👕</div><div><div class="sec-ttl">Alışveriş & Teknoloji</div><div class="sec-dsc">Giyim ve elektronik tüketimi</div></div></div>
+    <div class="q-wrap"><div class="q-lbl">Yılda kıyafet alımı <span class="q-val" id="v-kiyafet">10 adet</span></div><input type="range" min="0" max="100" value="10" step="1" oninput="upd('kiyafet',this.value,'adet')"><div class="hint">Tişört ~2.700 lt | Kot ~10.850 lt</div></div>
+    <div class="q-wrap"><div class="q-lbl">Telefon değişim sıklığı <span class="q-val" id="v-telefon">2 yılda bir</span></div><input type="range" min="1" max="10" value="2" step="1" oninput="upd('telefon',this.value,'yılda bir')"><div class="hint">1 akıllı telefon: ~12.760 lt</div></div>
+  </div>
+  <div class="btn-row"><button class="btn btn-s" onclick="goTo('s-food')">← Geri</button><button class="btn btn-p" onclick="calcAndShow()">Sonucu Gör →</button></div>
+</div>
+
+<!-- SONUÇ -->
+<div id="s-result" class="screen">
+  <h1>Sonucun</h1><p class="sub">Günlük su ayak izin</p>
+  <div class="card" style="text-align:center;">
+    <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:6px;">Tahmini günlük su ayak izin</div>
+    <div class="res-num" id="res-total">0</div>
+    <div class="res-unit">litre / gün</div>
+    <div id="res-badge" class="res-badge"></div>
+    <div class="cmp-row">
+      <div class="cmp-box" style="background:var(--blue-l);border-color:var(--blue-m);"><div class="cmp-n" id="res-sen" style="color:var(--blue);">0</div><div class="cmp-l" style="color:#185FA5;">Sen</div></div>
+      <div class="cmp-box" style="background:var(--color-background-secondary);"><div class="cmp-n" style="color:var(--color-text-primary);">3.800</div><div class="cmp-l">Dünya ort.</div></div>
+      <div class="cmp-box" style="background:var(--teal-l);border-color:var(--teal-m);"><div class="cmp-n" style="color:var(--teal);">5.100</div><div class="cmp-l" style="color:#0F6E56;">TR ort.</div></div>
+    </div>
+    <div class="brkd">
+      <div class="brkd-ttl">Dağılım</div>
+      <div class="brkd-row"><div class="brkd-lbl">🏠 Ev</div><div class="brkd-bw"><div class="brkd-b" id="bar-ev" style="background:var(--blue);"></div></div><div class="brkd-v" id="bv-ev">0 lt</div></div>
+      <div class="brkd-row"><div class="brkd-lbl">🥗 Beslenme</div><div class="brkd-bw"><div class="brkd-b" id="bar-food" style="background:var(--green);"></div></div><div class="brkd-v" id="bv-food">0 lt</div></div>
+      <div class="brkd-row"><div class="brkd-lbl">👕 Alışveriş</div><div class="brkd-bw"><div class="brkd-b" id="bar-shop" style="background:var(--amber);"></div></div><div class="brkd-v" id="bv-shop">0 lt</div></div>
+    </div>
+    <div id="tips-c" style="margin-top:12px;"></div>
+    <div style="margin-top:12px;border-top:.5px solid var(--color-border-tertiary);padding-top:12px;">
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-bottom:8px;">Daha fazla bilgi için videoyu izle</div>
+      <div class="vc" onclick="openLink('https://www.youtube.com/watch?v=nqZ0b6X_6Vs')" style="margin-bottom:0;">
+        <div class="vp" style="background:linear-gradient(135deg,#0F6E56,#378ADD);height:110px;">
+          <div class="yt-b"><div class="yt-t"></div><span class="yt-l">YouTube</span></div>
+          <div style="font-size:12px;font-weight:700;color:white;padding:0 14px;text-align:center;">Su Ayak İzi Nedir?</div>
+        </div>
+        <div class="vm"><div class="vd"></div><span class="vmt">youtube.com/watch?v=nqZ0b6X_6Vs</span><span class="va">İzle →</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row" style="margin-top:12px;">
+    <button class="btn btn-s" onclick="goTo('s-intro')">Yeniden Başla</button>
+    <button class="btn btn-g" onclick="goTo('s-products')">Devam: Bilgi Kartları →</button>
+  </div>
+</div>
+
+<!-- ÜRÜN BİLGİ KARTLARI -->
+<div id="s-products" class="screen">
+  <h1>Ürünlerin Su Ayak İzi</h1>
+  <p class="sub">Bir ürüne tıkla, detayını gör</p>
+  <div class="prod-grid">
+    <div class="prod-card" onclick="toggleProd(0)">
+      <div class="prod-ico">☕</div>
+      <div class="prod-name">Kahve</div>
+      <div class="prod-lt">140</div>
+      <div class="prod-unit">litre / fincan</div>
+    </div>
+    <div class="prod-card" onclick="toggleProd(1)">
+      <div class="prod-ico">🍫</div>
+      <div class="prod-name">Çikolata</div>
+      <div class="prod-lt">1.500</div>
+      <div class="prod-unit">litre / 1000 gr</div>
+    </div>
+    <div class="prod-card" onclick="toggleProd(2)">
+      <div class="prod-ico">👖</div>
+      <div class="prod-name">Kot Pantolon</div>
+      <div class="prod-lt">10.850</div>
+      <div class="prod-unit">litre / adet</div>
+    </div>
+    <div class="prod-card" onclick="toggleProd(3)">
+      <div class="prod-ico">📱</div>
+      <div class="prod-name">Akıllı Telefon</div>
+      <div class="prod-lt">12.760</div>
+      <div class="prod-unit">litre / adet</div>
+    </div>
+    <div class="prod-card" onclick="toggleProd(4)">
+      <div class="prod-ico">📄</div>
+      <div class="prod-name">A4 Kağıdı</div>
+      <div class="prod-lt">10</div>
+      <div class="prod-unit">litre / sayfa</div>
+    </div>
+    <div class="prod-card" onclick="toggleProd(5)">
+      <div class="prod-ico">🍔</div>
+      <div class="prod-name">Hamburger</div>
+      <div class="prod-lt">2.400</div>
+      <div class="prod-unit">litre / adet</div>
+    </div>
+  </div>
+  <div id="prod-detail" class="prod-detail"></div>
+  <div class="btn-row">
+    <button class="btn btn-s" onclick="goTo('s-result')">← Geri</button>
+    <button class="btn btn-g" onclick="goTo('s-stress')">Devam: Su Stresi →</button>
+  </div>
+</div>
+
+<!-- SU STRESİ -->
+<div id="s-stress" class="screen">
+  <h1>Su Stresi & Türkiye</h1>
+  <p class="sub">Neden acil önlem alınmalı?</p>
+  <div class="card">
+    <div class="sec-hdr"><div class="sec-ico" style="background:var(--coral-l);">⚠️</div><div><div class="sec-ttl">Su Stresi Nedir?</div><div class="sec-dsc">Tatlı su kaynaklarının tükenmesi</div></div></div>
+    <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:12px;">Su stresi; tatlı su kaynaklarının tükenmesi ve su kalitesinin bozulması sonucunda belirli bir bölgede temel su gereksinimlerinin karşılanamamasıdır.</p>
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-n" style="color:var(--coral);">1.308</div><div class="stat-l">m³/yıl kişi başı kullanılabilir su (Türkiye)</div></div>
+      <div class="stat-box"><div class="stat-n" style="color:var(--red);">%25</div><div class="stat-l">100 yılda azalması öngörülen su kaynağı</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="sec-hdr"><div class="sec-ico" style="background:var(--red-l);">🇹🇷</div><div><div class="sec-ttl">Türkiye Risk Altında</div><div class="sec-dsc">Akdeniz kuşağı tehlikesi</div></div></div>
+    <div class="warn-item"><div class="warn-ico">🌡️</div><div class="warn-txt">Türkiye, iklim değişikliğinin yoğun hissedildiği Akdeniz kuşağında yer alıyor ve yüksek risk grubu ülkeler arasında kabul ediliyor.</div></div>
+    <div class="warn-item"><div class="warn-ico">💧</div><div class="warn-txt">Kişi başına düşen 1.308 m³ kullanılabilir su miktarıyla Türkiye, su stresi yaşayan ülkeler arasında yer alıyor.</div></div>
+    <div class="warn-item"><div class="warn-ico">🌍</div><div class="warn-txt">İklim değişikliği, nüfus artışı ve sanayileşmeyle birlikte su kaynaklarımız giderek azalmakta.</div></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-s" onclick="goTo('s-products')">← Geri</button>
+    <button class="btn btn-g" onclick="goTo('s-tips')">Devam: Tasarruf İpuçları →</button>
+  </div>
+</div>
+
+<!-- TASARRUF İPUÇLARI -->
+<div id="s-tips" class="screen">
+  <h1>Su Verimliliği Stratejileri</h1>
+  <p class="sub">Azalt · Yeniden Kullan · Değiştir</p>
+  <div class="card">
+    <div class="strat-tabs">
+      <button class="strat-tab active" onclick="showStrat(0,this)">💧 Azalt</button>
+      <button class="strat-tab" onclick="showStrat(1,this)">♻️ Yeniden Kullan</button>
+      <button class="strat-tab" onclick="showStrat(2,this)">🔄 Değiştir</button>
+    </div>
+    <div id="strat-0" class="strat-content show">
+      <div class="strat-item"><div class="strat-ico">🚿</div><div class="strat-txt">Duş süresini 7 dakikanın altına indir.</div></div>
+      <div class="strat-item"><div class="strat-ico">🪥</div><div class="strat-txt">Diş fırçalarken ve tıraş olurken musluğu kapat.</div></div>
+      <div class="strat-item"><div class="strat-ico">👕</div><div class="strat-txt">Çamaşır ve bulaşık makinelerini tam dolu çalıştır.</div></div>
+      <div class="strat-item"><div class="strat-ico">🥦</div><div class="strat-txt">Sebze-meyveleri akar musluk yerine dolu kapta yıka.</div></div>
+      <div class="strat-item"><div class="strat-ico">🔧</div><div class="strat-txt">Klozet ve musluklardaki su sızıntılarını önle.</div></div>
+    </div>
+    <div id="strat-1" class="strat-content">
+      <div class="strat-item"><div class="strat-ico">🌧️</div><div class="strat-txt">Yağmur suyu hasadı yaparak bahçe sulamada kullan.</div></div>
+      <div class="strat-item"><div class="strat-ico">🚿</div><div class="strat-txt">Duşta suyun ısınmasını beklerken akan suyu topla.</div></div>
+      <div class="strat-item"><div class="strat-ico">🥗</div><div class="strat-txt">Sebze yıkama suyunu uygun yerlerde yeniden kullan.</div></div>
+      <div class="strat-item"><div class="strat-ico">🏠</div><div class="strat-txt">Arıtma cihazı çıkış suyunu temizlikte değerlendir.</div></div>
+    </div>
+    <div id="strat-2" class="strat-content">
+      <div class="strat-item"><div class="strat-ico">🚰</div><div class="strat-txt">Musluk uçlarına su tasarrufu sağlayan perlatör tak.</div></div>
+      <div class="strat-item"><div class="strat-ico">🚿</div><div class="strat-txt">Düşük akışlı, eko havalandırmalı duş başlığı kullan.</div></div>
+      <div class="strat-item"><div class="strat-ico">🚽</div><div class="strat-txt">Çift kademeli ve düşük hacimli sifon modelini tercih et.</div></div>
+      <div class="strat-item"><div class="strat-ico">🌿</div><div class="strat-txt">Kuraklığa dayanıklı, az su isteyen bitkilerle peyzaj düzenle.</div></div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-s" onclick="goTo('s-stress')">← Geri</button>
+    <button class="btn btn-g" onclick="startQuiz()">Devam: Quiz →</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="s-quiz" class="screen">
+  <h1>Bilgi Testi</h1>
+  <p class="sub">Öğrendiklerini test et!</p>
+  <div class="card">
+    <div class="quiz-prog" id="q-prog">Soru 1 / 6</div>
+    <div class="quiz-q" id="q-text"></div>
+    <div class="quiz-opts" id="q-opts"></div>
+    <div class="quiz-exp" id="q-exp"></div>
+    <div id="q-next-btn" style="display:none;margin-top:14px;">
+      <button class="btn btn-p" onclick="nextQ()" style="width:100%;" id="q-next-lbl">Sonraki Soru →</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SONUÇ -->
+<div id="s-quiz-result" class="screen">
+  <h1>Test Tamamlandı!</h1>
+  <p class="sub">İşte sonucun</p>
+  <div class="card">
+    <div class="quiz-score">
+      <div class="score-n" id="score-n">0/6</div>
+      <div class="score-lbl">doğru cevap</div>
+      <div class="score-msg" id="score-msg"></div>
+    </div>
+    <div id="score-detail" style="border-top:.5px solid var(--color-border-tertiary);padding-top:14px;"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-s" onclick="startQuiz()">Tekrar Çöz</button>
+    <button class="btn btn-p" onclick="sendPrompt('Su verimliliği hakkında daha fazla bilgi ver.')">Daha Fazla Bilgi ↗</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+const vals={dus:7,tuvalet:5,camasir:2,bulasik:3,et:3,kahve:5,cikolata:1,kiyafet:10,telefon:2};
+function upd(k,v,u){vals[k]=parseFloat(v);document.getElementById('v-'+k).textContent=u==='yılda bir'?v+' yılda bir':v+' '+u;}
+function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+
+const prodData=[
+  {name:'Kahve',ico:'☕',lt:'140 litre',detail:'Bir fincan kahve üretmek için 140 litre su gerekiyor. Kahve bitkisinin yetiştirilmesi bu suyun büyük çoğunluğunu oluşturuyor.'},
+  {name:'Çikolata',ico:'🍫',lt:'1.500 litre',detail:'1 kg çikolata üretmek için yaklaşık 1.500 litre su harcanıyor. Kakao bitkisi çok su isteyen bir bitki.'},
+  {name:'Kot Pantolon',ico:'👖',lt:'10.850 litre',detail:'Bir kot pantolon üretmek için 10.850 litre su gerekiyor. Pamuk tarımı ve boyama süreçleri en çok suyu tüketiyor.'},
+  {name:'Akıllı Telefon',ico:'📱',lt:'12.760 litre',detail:'Bir akıllı telefon üretimi 12.760 litre su kullanıyor. Elektronik bileşenlerin üretimi son derece su yoğun.'},
+  {name:'A4 Kağıdı',ico:'📄',lt:'10 litre',detail:'Tek bir A4 kağıdı için 10 litre su kullanılıyor. Kağıt tasarrufu su tasarrufu demek!'},
+  {name:'Hamburger',ico:'🍔',lt:'2.400 litre',detail:'Bir hamburger üretmek için yaklaşık 2.400 litre su gerekiyor. Sığır yetiştiriciliği en yüksek su ayak izine sahip gıda üretimlerinden biri.'},
+];
+let activeProd=-1;
+function toggleProd(i){
+  const d=document.getElementById('prod-detail');
+  if(activeProd===i){activeProd=-1;d.classList.remove('show');d.innerHTML='';return;}
+  activeProd=i;
+  const p=prodData[i];
+  d.innerHTML=`<p>${p.ico} <strong>${p.name}: ${p.lt}</strong><br>${p.detail}</p>`;
+  d.classList.add('show');
+}
+
+function showStrat(i,btn){
+  document.querySelectorAll('.strat-content').forEach(c=>c.classList.remove('show'));
+  document.querySelectorAll('.strat-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('strat-'+i).classList.add('show');
+  btn.classList.add('active');
+}
+
+function calcAndShow(){
+  const ev=Math.round(vals.dus*9+vals.tuvalet*7.5+(vals.camasir/7)*50+(vals.bulasik/7)*12+15);
+  const food=Math.round((vals.et/7)*2400+(vals.kahve/7)*140+(vals.cikolata/7)*150+800);
+  const shop=Math.round((vals.kiyafet/365)*2700+(12760/(vals.telefon*365)));
+  const total=ev+food+shop;
+  document.getElementById('res-total').textContent=total.toLocaleString('tr-TR');
+  document.getElementById('res-sen').textContent=total.toLocaleString('tr-TR');
+  const badge=document.getElementById('res-badge');
+  if(total<3000){badge.textContent='Harika! Su dostu bir yaşam tarzın var';badge.style.cssText='background:var(--teal-l);color:#085041;display:inline-block;padding:6px 16px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:18px;';}
+  else if(total<5500){badge.textContent='Ortalama düzeyde — geliştirebilirsin!';badge.style.cssText='background:var(--amber-l);color:#633806;display:inline-block;padding:6px 16px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:18px;';}
+  else{badge.textContent='Yüksek — küçük değişiklikler büyük fark yaratır';badge.style.cssText='background:var(--coral-l);color:#4A1B0C;display:inline-block;padding:6px 16px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:18px;';}
+  const mx=Math.max(ev,food,shop,1);
+  document.getElementById('bar-ev').style.width=Math.round((ev/mx)*100)+'%';
+  document.getElementById('bar-food').style.width=Math.round((food/mx)*100)+'%';
+  document.getElementById('bar-shop').style.width=Math.round((shop/mx)*100)+'%';
+  document.getElementById('bv-ev').textContent=ev.toLocaleString('tr-TR')+' lt';
+  document.getElementById('bv-food').textContent=food.toLocaleString('tr-TR')+' lt';
+  document.getElementById('bv-shop').textContent=shop.toLocaleString('tr-TR')+' lt';
+  const tips=[];
+  if(vals.dus>7)tips.push({i:'🚿',t:'Duş süresini 7 dakikanın altına indirirsen günde '+Math.round((vals.dus-7)*9)+' litre tasarruf edersin.'});
+  if(vals.et>5)tips.push({i:'🥩',t:'Haftada bir gün etsiz beslenersen binlerce litre su tasarrufu sağlarsın.'});
+  if(vals.kahve>7)tips.push({i:'☕',t:'Kahve tüketimini azaltmak su ayak izini belirgin şekilde düşürür.'});
+  if(vals.kiyafet>15)tips.push({i:'👗',t:'İkinci el alışveriş giyim kaynaklı su izini büyük ölçüde azaltır.'});
+  if(tips.length===0)tips.push({i:'🌊',t:'Harika alışkanlıkların var! Çevrendeki insanları da bilinçlendirmeyi unutma.'});
+  document.getElementById('tips-c').innerHTML=tips.map(t=>`<div class="tip-item"><div class="tip-ico">${t.i}</div><div class="tip-txt">${t.t}</div></div>`).join('');
+  goTo('s-result');
+}
+
+const questions=[
+  {q:'Dünyadaki tatlı su oranı ne kadar?',opts:['%50','%2,5','%10','%25'],ans:1,exp:'Dünya\'daki suyun yalnızca %2,5\'i tatlı sudur. Geri kalanı okyanuslar ve denizlerde tuzlu su olarak bulunur.'},
+  {q:'Türkiye\'de kişi başına düşen yıllık kullanılabilir su miktarı kaç m³?',opts:['5.000 m³','3.000 m³','1.308 m³','800 m³'],ans:2,exp:'Türkiye\'de kişi başına düşen yıllık kullanılabilir su miktarı 1.308 m³ olup bu değer su stresi sınırının altındadır.'},
+  {q:'Su ayak izinin kaç bileşeni vardır?',opts:['1','2','3','4'],ans:2,exp:'Su ayak izinin üç bileşeni vardır: Mavi Su Ayak İzi (yüzey ve yer altı suyu), Yeşil Su Ayak İzi (yağmur suyu) ve Gri Su Ayak İzi (kirli suyun temizlenmesi için gereken su).'},
+  {q:'1 adet akıllı telefonun su ayak izi ne kadardır?',opts:['500 litre','2.000 litre','5.000 litre','12.760 litre'],ans:3,exp:'Bir akıllı telefonun üretimi yaklaşık 12.760 litre su gerektiriyor. Elektronik bileşen üretimi son derece su yoğun bir süreçtir.'},
+  {q:'Su verimliliği ile su tasarrufu arasındaki temel fark nedir?',opts:['İkisi aynı şeydir','Su verimliliği teknolojiyle suyu daha iyi kullanmayı, tasarruf ise tüketimi kısmayı hedefler','Su tasarrufu daha etkilidir','Su verimliliği sadece tarımda uygulanır'],ans:1,exp:'Su verimliliği; teknoloji ve yöntemlerle suyu daha etkin kullanmayı hedefler. Su tasarrufu ise tüketimi kısıtlamaya odaklanır.'},
+  {q:'Su verimliliği stratejilerinden "Değiştir" ne anlama gelir?',opts:['Suyu başka bir kaynakla değiştirmek','Eski, verimsiz cihaz ve alışkanlıkların yenilenmesi','Su faturasını değiştirmek','Su kaynaklarını değiştirmek'],ans:1,exp:'Değiştir stratejisi; eski ve verimsiz cihazların (musluk, sifon, çamaşır makinesi vb.) su tasarrufu sağlayan yeni modellerle değiştirilmesini ifade eder.'},
+];
+
+let qIdx=0,score=0,answered=false;
+function startQuiz(){qIdx=0;score=0;renderQ();goTo('s-quiz');}
+function renderQ(){
+  answered=false;
+  const q=questions[qIdx];
+  document.getElementById('q-prog').textContent=`Soru ${qIdx+1} / ${questions.length}`;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-exp').classList.remove('show');
+  document.getElementById('q-exp').textContent='';
+  document.getElementById('q-next-btn').style.display='none';
+  const lbl=document.getElementById('q-next-lbl');
+  lbl.textContent=qIdx<questions.length-1?'Sonraki Soru →':'Sonuçları Gör →';
+  document.getElementById('q-opts').innerHTML=q.opts.map((o,i)=>
+    `<button class="quiz-opt" onclick="answerQ(${i})">${o}</button>`
+  ).join('');
+}
+function answerQ(i){
+  if(answered)return;
+  answered=true;
+  const q=questions[qIdx];
+  const btns=document.querySelectorAll('.quiz-opt');
+  btns.forEach(b=>b.disabled=true);
+  btns[i].classList.add(i===q.ans?'correct':'wrong');
+  if(i!==q.ans)btns[q.ans].classList.add('correct');
+  if(i===q.ans)score++;
+  const exp=document.getElementById('q-exp');
+  exp.textContent=q.exp;
+  exp.classList.add('show');
+  document.getElementById('q-next-btn').style.display='block';
+}
+function nextQ(){
+  qIdx++;
+  if(qIdx<questions.length){renderQ();}
+  else{showQuizResult();}
+}
+function showQuizResult(){
+  document.getElementById('score-n').textContent=score+'/'+questions.length;
+  let msg='';
+  if(score===questions.length)msg='Mükemmel! Tüm soruları doğru cevapladın!';
+  else if(score>=4)msg='Çok iyi! Su konusunda oldukça bilgilisin.';
+  else if(score>=2)msg='Fena değil! Biraz daha öğrenmek için tekrar dene.';
+  else msg='Başlangıç! Bilgi kartlarını tekrar incele.';
+  document.getElementById('score-msg').textContent=msg;
+  const det=questions.map((q,i)=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;"><span>${i<score?'✅':'❌'}</span><span style="color:var(--color-text-secondary);">${q.q.substring(0,50)}...</span></div>`).join('');
+  document.getElementById('score-detail').innerHTML=det;
+  goTo('s-quiz-result');
+}
+</script>
